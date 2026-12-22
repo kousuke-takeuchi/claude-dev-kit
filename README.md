@@ -37,7 +37,7 @@ Or from a shell: `claude plugin marketplace add kousuke-takeuchi/claude-dev-kit`
 |---|---|
 | `user-manual` | Sphinx + MyST scaffold that builds an offline manual and a test-run page (testkit) from `TC-*.md` cases; page structure rules |
 | `manual-screenshots` | Playwright screenshots from `shots.yaml` with numbered rectangle callouts that match the page's steps |
-| `ja-help-writing` | Japanese help-page style and terms (**draft**, being revised) |
+| `ja-help-writing` | Japanese writing rules for UI text, manuals and docs: how to choose terms, style, UI labels, ［］ notation, glossary template |
 
 ![Numbered callouts](plugins/manual-kit/skills/manual-screenshots/example/_images/example-form.png)
 

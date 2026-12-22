@@ -35,7 +35,7 @@
 |---|---|
 | `user-manual` | Sphinx + MyST の雛形。オフラインで開ける説明書と、`TC-*.md` から作るテスト実施画面（testkit）。ページの書き方 |
 | `manual-screenshots` | `shots.yaml` から Playwright で画面を撮り、手順の番号とそろえた四角い枠と番号を描く |
-| `ja-help-writing` | 日本語のヘルプページの文体と用語（**draft**、見直し中） |
+| `ja-help-writing` | 画面の文言、説明書、文書の日本語の決まり。語の選び方、文体、画面の文言、［］の表記、用語集の雛形 |
 
 ![番号付きの枠](plugins/manual-kit/skills/manual-screenshots/example/_images/example-form.png)
 
