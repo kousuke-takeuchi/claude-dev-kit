@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Demo</title>
+<style>body{font:16px sans-serif;margin:48px}label{display:block;margin:16px 0 4px}input,select{font:inherit;padding:6px}button{margin-top:24px;font:inherit;padding:8px 20px}</style>
+</head>
+<body>
+<h1>お客様の登録</h1>
+<label for="name">お名前</label><input id="name">
+<label for="kind">種類</label><select id="kind"><option>一般</option><option>会員</option></select>
+<div><button onclick="document.getElementById('msg').hidden=false">保存</button></div>
+<p id="msg" hidden>保存しました</p>
+</body>
+</html>

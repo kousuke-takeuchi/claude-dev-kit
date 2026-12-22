@@ -1,0 +1,37 @@
+# Example shot list for manual_shots.py. Copy it to manual/shots.yaml and edit.
+# Try it: python3 -m http.server 8765 --directory <this folder>, then
+#   python3 ../scripts/manual_shots.py --shots shots.yaml --base http://localhost:8765
+settings:
+  base_url: http://localhost:8765
+  images_dir: _images
+  viewport: {width: 1024, height: 640}
+  locale: ja-JP
+  # accounts_file: ~/.myapp-demo-accounts.json   # {"owner": {"username": "...", "password": "..."}}
+  # login:
+  #   url: /login
+  #   username: {label: "メールアドレス"}
+  #   password: {label: "パスワード"}
+  #   submit: {role: button, name: "ログイン"}
+  roles:
+    phone: {viewport: {width: 390, height: 844}, login: false}
+
+shots:
+  - id: example-form
+    role: none
+    url: /demo.html
+    steps:
+      - {fill: {label: "お名前"}, value: "山田 花子"}
+      - {select: {label: "種類"}, value: "一般"}
+    marks:
+      - {label: "お名前", n: 1}
+      - {label: "種類", n: 2}
+      - {role: button, name: "保存", n: 3}
+
+  - id: example-saved
+    role: phone
+    url: /demo.html
+    steps:
+      - {click: {role: button, name: "保存"}}
+      - {wait: {text: "保存しました"}}
+    marks:
+      - {text: "保存しました", n: 4, badge: right}

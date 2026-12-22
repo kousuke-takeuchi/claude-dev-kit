@@ -1,0 +1,23 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-dev-kit",
+  "description": "Reusable Claude Code skills for test-as-specification, docstring and docs rules, safe git releases, agent team habits, and Japanese user manuals with annotated screenshots.",
+  "owner": {
+    "name": "Kousuke Takeuchi",
+    "url": "https://github.com/kousuke-takeuchi"
+  },
+  "plugins": [
+    {
+      "name": "dev-workflow",
+      "description": "Development rules as skills: tests as a bilingual specification, Google docstrings with checkers, English-canonical docs with Japanese copies, safe git releases, plugins for one-off features, agent team policy, and a local CI runner.",
+      "source": "./plugins/dev-workflow",
+      "category": "development"
+    },
+    {
+      "name": "manual-kit",
+      "description": "Japanese user manuals with Sphinx: a manual and test-run page (testkit) scaffold, Playwright screenshots with numbered callouts, and a help-page writing style.",
+      "source": "./plugins/manual-kit",
+      "category": "productivity"
+    }
+  ]
+}

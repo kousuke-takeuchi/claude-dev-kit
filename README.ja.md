@@ -1,0 +1,65 @@
+# claude-dev-kit
+
+**English: [README.md](README.md)**
+
+[Claude Code](https://github.com/anthropics/claude-code) のスキル集です。長く続けた複数エージェントでの開発で作った決まりと道具を、どのリポジトリでも使えるように一般化しました。2 つのプラグインを持つマーケットプレイスです。
+
+## インストール
+
+```text
+/plugin marketplace add kousuke-takeuchi/claude-dev-kit
+/plugin install dev-workflow@claude-dev-kit
+/plugin install manual-kit@claude-dev-kit
+```
+
+シェルからは `claude plugin marketplace add kousuke-takeuchi/claude-dev-kit` のあと、`claude plugin install dev-workflow@claude-dev-kit` を実行します。
+
+## プラグインとスキル
+
+### dev-workflow
+
+| スキル | 内容 |
+|---|---|
+| `test-as-spec` | すべてのテストに英語 1 文と日本語 1 文を書く。`gen_spec.py` が二言語の仕様書を作り、CI が鮮度を検査する |
+| `docstring-rules` | すべてに Google 形式の docstring、公開しているものすべてに単体テスト。`check_docstrings.py`、`check_test_coverage.py`、ruff の設定 |
+| `bilingual-docs` | 英語が正本の番号付きの文書と `.ja.md`、先頭情報つきの日本語の内部文書、設計書と計画の置き場所 |
+| `git-release-safety` | AI の署名を入れない、共有のチェックアウトでは検証した sha を push、develop → dev → 本番（本番は人が判断） |
+| `plugin-for-one-off-features` | 1 つの顧客だけの機能は、機能フラグ付きのプラグインにする |
+| `agent-team-policy` | Sonnet が実装し、Opus がレビューと修正をする。画面は先にデザイン。段階ごとの後始末 |
+| `local-ci` | `check-all.sh`: CI の検査を手元で並列に流し、PASS / FAIL / SKIP の一覧を出す |
+| `setup-project-rules` | テンプレートからプロジェクトの `CLAUDE.md`（と任意でグローバルの規則）を足す |
+
+### manual-kit
+
+| スキル | 内容 |
+|---|---|
+| `user-manual` | Sphinx + MyST の雛形。オフラインで開ける説明書と、`TC-*.md` から作るテスト実施画面（testkit）。ページの書き方 |
+| `manual-screenshots` | `shots.yaml` から Playwright で画面を撮り、手順の番号とそろえた四角い枠と番号を描く |
+| `ja-help-writing` | 日本語のヘルプページの文体と用語（**draft**、見直し中） |
+
+![番号付きの枠](plugins/manual-kit/skills/manual-screenshots/example/_images/example-form.png)
+
+## 必要なもの
+
+- スクリプトは Python 3.11 以上（`gen_spec.py` が `tomllib` を使う）。説明書の雛形は Python 3.12。
+- 画面の撮影には `pyyaml` と `playwright`。説明書には `scaffold/requirements*.txt` の固定した版。
+
+## 一緒に使うと良いもの
+
+別のプロジェクトで、それぞれのライセンスがあります。このリポジトリにはコードを含めていません。
+
+- [superpowers](https://github.com/obra/superpowers)（マーケットプレイス: `obra/superpowers-marketplace`）: ブレインストーミング、計画、サブエージェントでの開発、コードレビュー。`agent-team-policy` はこれを前提にしています。
+- [caveman](https://github.com/JuliusBrussee/caveman): 出力を短くしてトークンを節約する。
+- [context-mode](https://github.com/mksglu/context-mode): 大きなツールの出力をコンテキストに入れない。
+
+## 開発
+
+```bash
+python3 -m pip install pytest pyyaml sphinx==9.1.1 myst-parser==5.2.0 sphinx-design==0.8.0 furo==2025.12.19
+python3 -m pytest plugins
+claude plugin validate .
+```
+
+## ライセンス
+
+[MIT](LICENSE)。説明書の雛形の出力には、Sphinx、Furo、sphinx-basic-ng、sphinx-design、Pygments の CSS と JavaScript（BSD-2-Clause と MIT）が入ります。`plugins/manual-kit/skills/user-manual/references/05-build-and-distribution.md` を参照してください。

@@ -1,0 +1,13 @@
+{
+  "name": "manual-kit",
+  "version": "0.1.0",
+  "description": "Japanese user manuals with Sphinx: a manual and test-run page (testkit) scaffold, Playwright screenshots with numbered callouts, and a help-page writing style.",
+  "author": {
+    "name": "Kousuke Takeuchi",
+    "url": "https://github.com/kousuke-takeuchi"
+  },
+  "homepage": "https://github.com/kousuke-takeuchi/claude-dev-kit",
+  "repository": "https://github.com/kousuke-takeuchi/claude-dev-kit",
+  "license": "MIT",
+  "keywords": ["manual", "sphinx", "playwright", "screenshots", "japanese", "testing"]
+}

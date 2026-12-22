@@ -1,0 +1,22 @@
+# Config for gen_spec.py. Put it in the project root as spec.toml. Every key is optional.
+
+[output]
+en = "docs/90-specification.md"
+ja = "docs/90-specification.ja.md"
+
+[sources]
+python = ["backend/**/tests/test_*.py", "scripts/tests/test_*.py"]
+typescript = ["frontend/*/src/**/*.test.ts", "frontend/*/src/**/*.test.tsx"]
+exclude_dirs = [".venv", "node_modules", "dist", "build"]
+# Removed from the front of a test file path before the section is made from its directories.
+strip_prefixes = ["backend/"]
+
+[nav]
+en = "**日本語: [90-specification.ja.md](90-specification.ja.md)** | ← [Roadmap](80-roadmap.md)"
+ja = "**English (canonical): [90-specification.md](90-specification.md)** | ← [ロードマップ](80-roadmap.ja.md)"
+
+# Section titles (English, Japanese) and their order. Unlisted sections follow in name order.
+[sections]
+"accounts" = ["Accounts and login", "アカウントとログイン"]
+"orders" = ["Orders", "注文"]
+"frontend.web" = ["Web app", "Web アプリ"]

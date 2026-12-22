@@ -1,0 +1,69 @@
+# claude-dev-kit
+
+**日本語: [README.ja.md](README.ja.md)**
+
+Reusable [Claude Code](https://github.com/anthropics/claude-code) skills, collected from a long-running
+multi-agent development project and generalized for any repository. It is a plugin marketplace with two plugins.
+
+## Install
+
+```text
+/plugin marketplace add kousuke-takeuchi/claude-dev-kit
+/plugin install dev-workflow@claude-dev-kit
+/plugin install manual-kit@claude-dev-kit
+```
+
+Or from a shell: `claude plugin marketplace add kousuke-takeuchi/claude-dev-kit`, then
+`claude plugin install dev-workflow@claude-dev-kit`.
+
+## Plugins and skills
+
+### dev-workflow
+
+| Skill | Purpose |
+|---|---|
+| `test-as-spec` | Every test carries one English and one Japanese sentence; `gen_spec.py` builds bilingual spec documents and CI checks them |
+| `docstring-rules` | Google-style docstrings everywhere and a unit test for every public symbol; `check_docstrings.py`, `check_test_coverage.py`, ruff settings |
+| `bilingual-docs` | English-canonical numbered docs with `.ja.md` copies, Japanese internal docs with a header, where specs and plans live |
+| `git-release-safety` | No AI attribution trailers, push the verified sha in shared checkouts, develop → dev → production with a human gate |
+| `plugin-for-one-off-features` | Features for a single customer become opt-in plugins behind a feature flag |
+| `agent-team-policy` | Sonnet implements, Opus reviews and fixes; design before screens; what to do after each stage |
+| `local-ci` | `check-all.sh`: the CI checks in parallel lanes on your machine, with a PASS/FAIL/SKIP summary |
+| `setup-project-rules` | Merge a project `CLAUDE.md` (and optionally global rules) from templates |
+
+### manual-kit
+
+| Skill | Purpose |
+|---|---|
+| `user-manual` | Sphinx + MyST scaffold that builds an offline manual and a test-run page (testkit) from `TC-*.md` cases; page structure rules |
+| `manual-screenshots` | Playwright screenshots from `shots.yaml` with numbered rectangle callouts that match the page's steps |
+| `ja-help-writing` | Japanese help-page style and terms (**draft**, being revised) |
+
+![Numbered callouts](plugins/manual-kit/skills/manual-screenshots/example/_images/example-form.png)
+
+## Requirements
+
+- Python 3.11+ for the scripts (`gen_spec.py` uses `tomllib`); Python 3.12 for the manual scaffold.
+- `pyyaml` and `playwright` for screenshots; the pinned versions in `scaffold/requirements*.txt` for the manual.
+
+## Recommended companions
+
+These are separate projects with their own licenses. This repository does not include their code.
+
+- [superpowers](https://github.com/obra/superpowers) (marketplace: `obra/superpowers-marketplace`):
+  brainstorming, writing plans, subagent-driven development, code review. `agent-team-policy` assumes it.
+- [caveman](https://github.com/JuliusBrussee/caveman): terse output mode to save tokens.
+- [context-mode](https://github.com/mksglu/context-mode): keeps large tool output out of the context window.
+
+## Development
+
+```bash
+python3 -m pip install pytest pyyaml sphinx==9.1.1 myst-parser==5.2.0 sphinx-design==0.8.0 furo==2025.12.19
+python3 -m pytest plugins
+claude plugin validate .
+```
+
+## License
+
+[MIT](LICENSE). The manual scaffold's output bundles Sphinx, Furo, sphinx-basic-ng, sphinx-design and Pygments
+assets (BSD-2-Clause and MIT); see `plugins/manual-kit/skills/user-manual/references/05-build-and-distribution.md`.

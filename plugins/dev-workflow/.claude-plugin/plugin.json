@@ -1,0 +1,13 @@
+{
+  "name": "dev-workflow",
+  "version": "0.1.0",
+  "description": "Development rules as skills: tests as a bilingual specification, Google docstrings with checkers, English-canonical docs with Japanese copies, safe git releases, plugins for one-off features, agent team policy, and a local CI runner.",
+  "author": {
+    "name": "Kousuke Takeuchi",
+    "url": "https://github.com/kousuke-takeuchi"
+  },
+  "homepage": "https://github.com/kousuke-takeuchi/claude-dev-kit",
+  "repository": "https://github.com/kousuke-takeuchi/claude-dev-kit",
+  "license": "MIT",
+  "keywords": ["testing", "specification", "docstring", "documentation", "git", "workflow"]
+}
