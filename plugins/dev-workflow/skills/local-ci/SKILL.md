@@ -32,5 +32,7 @@ scripts/check-all.sh --fast   # skip coverage, slow suites and reference builds
 ```
 
 - Run it before every push when CI cannot run, and before saying the work is done.
+- It warns when the total exceeds `CHECK_BUDGET` seconds (set it to the kit setting `fullbudget`). Over budget,
+  follow `fast-checks`.
 - On FAIL, read the log in the printed log directory; quote the shortest decisive line.
 - Do not claim the checks pass without this output.

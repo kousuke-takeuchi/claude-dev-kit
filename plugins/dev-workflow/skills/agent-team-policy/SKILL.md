@@ -13,11 +13,12 @@ Works well with the `superpowers` plugin (`subagent-driven-development`, `writin
 | Role | Model |
 |---|---|
 | Research, investigation, design and spec writing | The main session (the strongest model available) |
-| Implementer subagent | Sonnet |
-| Task review, scoped re-review, final review | Opus |
-| Every fix round (also rounds that would normally resume the implementer) | Opus |
+| Implementer subagent | Sonnet (setting `implementer`) |
+| Task review, scoped re-review, final review | Opus (setting `reviewer`) |
+| Every fix round (also rounds that would normally resume the implementer) | Opus (setting `reviewer`) |
 
-- Pass the model explicitly on every dispatch (`model: "sonnet"` for implementers, `model: "opus"` otherwise).
+- Pass the model explicitly on every dispatch, from the kit settings (see `kit-settings`; defaults `model: "sonnet"`
+  for implementers, `model: "opus"` otherwise).
 - For a fix, dispatch a **fresh** Opus agent with the task brief, the implementer's report and the
   review findings. Do not resume the Sonnet implementer.
 - Tell every subagent that commits: no `Co-Authored-By` or other AI trailer.

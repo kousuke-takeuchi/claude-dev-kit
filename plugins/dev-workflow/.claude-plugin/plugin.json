@@ -1,6 +1,6 @@
 {
   "name": "dev-workflow",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Development rules as skills: tests as a bilingual specification, Google docstrings with checkers, English-canonical docs with Japanese copies, safe git releases, plugins for one-off features, agent team policy, and a local CI runner.",
   "author": {
     "name": "Kousuke Takeuchi",
@@ -23,6 +23,53 @@
       "title": "Reply language",
       "description": "The language Claude uses for every message to you: replies, status lines, questions, reports and button labels. Any language name, for example Japanese, English, 简体中文.",
       "default": "Japanese"
+    },
+    "disabled": {
+      "type": "string",
+      "title": "Switched-off rules",
+      "description": "Skill names of this kit to switch off, separated by commas, for example: test-as-spec, backend-api-rules. Empty keeps every rule on.",
+      "default": ""
+    },
+    "fullbudget": {
+      "type": "string",
+      "title": "Full check time budget (seconds)",
+      "description": "The whole local check (all tests and builds) should finish within this many seconds. Beyond it, Claude must speed the checks up (skill fast-checks).",
+      "default": "180"
+    },
+    "quickbudget": {
+      "type": "string",
+      "title": "Focused test time budget (seconds)",
+      "description": "One focused test run (one file or one package) should finish within this many seconds.",
+      "default": "30"
+    },
+    "implementer": {
+      "type": "string",
+      "title": "Implementer model",
+      "description": "Model for implementer subagents.",
+      "default": "sonnet",
+      "options": [
+        "sonnet",
+        "opus",
+        "haiku",
+        "inherit"
+      ]
+    },
+    "reviewer": {
+      "type": "string",
+      "title": "Reviewer model",
+      "description": "Model for reviews, re-reviews and every fix round.",
+      "default": "opus",
+      "options": [
+        "opus",
+        "sonnet",
+        "inherit"
+      ]
+    },
+    "autopush": {
+      "type": "boolean",
+      "title": "Push after review without asking",
+      "description": "On: after an implementation is reviewed and verified, Claude pushes the verified commit to the development branch without asking. Production is never pushed. Off: Claude asks before every push.",
+      "default": true
     }
   }
 }

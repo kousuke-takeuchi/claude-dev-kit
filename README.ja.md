@@ -28,21 +28,38 @@
 | `agent-team-policy` | 調査と設計は main のセッション、Sonnet が実装、Opus がレビューと修正。小さな変更は直接実装。画面は先にデザイン。段階ごとの後始末 |
 | `local-ci` | `check-all.sh`: CI の検査を手元で並列に流し、PASS / FAIL / SKIP の一覧を出す |
 | `setup-project-rules` | テンプレートからプロジェクトの `CLAUDE.md`（と任意でグローバルの規則）を足す |
-| `reply-language` | やり取りと報告（返事、途中の報告、質問、ボタン）をすべて 1 つの言語にする。プラグインの設定 `language` で決め、既定は日本語。フックがセッションの開始と毎回の入力で伝える |
+| `kit-settings` | キット全体の設定。返事の言語（既定は日本語）、無効にするルール、検査の制限時間、実装とレビューのモデル、確認なしの push。利用者ごと（プラグインの設定）とプロジェクトごと（`.claude/claude-dev-kit.json`）に変更できる |
+| `fast-checks` | テストとビルドを制限時間に収める。長くなったら計測し、並列実行と遅い処理の見直しをする。テストは減らさない |
 | `research-before-design` | 仕様と画面の前に、同じ分野の製品と手本のアプリを調べる。画面ごとの手本の表。調べたことと決めたことをリポジトリに書く |
 | `design-in-opendesign` | 画面はすべて先に OpenDesign でデザインし、`design/opendesign/` で git に入れ、承認を得てから、そのデザインのとおりに実装する |
 | `no-real-data` | 見本と計画は仮の値にする。社外秘の資料の値をコミットしない。push の前に検索する |
 | `backend-api-rules` | サービス層、エラーの形、API ごとの権限とテナント分離のテスト、CI での OpenAPI の差分、同時実行のテスト、機能フラグを API で強制 |
 
-### 返事の言語（既定は日本語）
+### 設定
 
-dev-workflow の設定は `language` の 1 つです。Claude Code の `/plugin` で dev-workflow を選び、［Reply language］を変更します。シェルからは次のコマンドで変更します。
+| キー | 既定 | 意味 |
+|---|---|---|
+| `language` | `Japanese` | やり取りと報告の言語 |
+| `disabled` | 空 | 無効にするスキル。カンマ区切り（例: `test-as-spec, backend-api-rules`） |
+| `fullbudget` | `180` | ローカルの検査全体の制限時間（秒） |
+| `quickbudget` | `30` | 対象を絞ったテストの制限時間（秒） |
+| `implementer` | `sonnet` | 実装のサブエージェントのモデル |
+| `reviewer` | `opus` | レビューと修正のモデル |
+| `autopush` | `true` | レビューと検証のあと、確認なしで開発ブランチに push する（本番には push しない） |
+
+すべてのプロジェクトに共通の設定は、Claude Code の `/plugin` で dev-workflow を選んで変更します。シェルからは次のコマンドで変更します。
 
 ```bash
-echo '{"language": "English"}' | claude plugin configure dev-workflow@claude-dev-kit --values-stdin
+echo '{"language": "English", "fullbudget": "300"}' | claude plugin configure dev-workflow@claude-dev-kit --values-stdin
 ```
 
-次のセッションから反映されます。
+プロジェクトごとの設定は、リポジトリの `.claude/claude-dev-kit.json` に書いてコミットします。こちらが優先されます。
+
+```json
+{ "disabled": ["backend-api-rules"], "fullbudget": 300, "autopush": false }
+```
+
+次のセッションから反映されます。フックは `python3` を使います。`python3` が無い環境では、言語の設定だけが反映されます。
 
 ### manual-kit
 

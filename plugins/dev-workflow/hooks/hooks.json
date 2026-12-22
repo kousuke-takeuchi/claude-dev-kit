@@ -1,12 +1,12 @@
 {
-  "description": "Reminds Claude of the reply language set in the plugin option \"language\" (default Japanese)",
+  "description": "Gives Claude the claude-dev-kit settings: reply language, check time budgets, models, push policy and switched-off rules",
   "hooks": {
     "SessionStart": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/reply-language.sh\" session",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/kit-settings.sh\" session",
             "timeout": 10
           }
         ]
@@ -17,7 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/reply-language.sh\" prompt",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/kit-settings.sh\" prompt",
             "timeout": 10
           }
         ]

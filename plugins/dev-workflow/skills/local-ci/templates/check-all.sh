@@ -81,6 +81,10 @@ end=$(date +%s)
 echo
 sort -k3 "$LOG_DIR/results" | awk '{printf "%-5s %5ss  %s", $1, $2, $3; for (i = 4; i <= NF; i++) printf " %s", $i; print ""}'
 echo "total $((end - start))s"
+BUDGET="${CHECK_BUDGET:-180}"
+if [ $((end - start)) -gt "$BUDGET" ]; then
+  echo "WARN: over the ${BUDGET}s budget; find the slow steps and speed them up (parallel runs, slow tests)"
+fi
 if grep -q '^FAIL' "$LOG_DIR/results"; then
   echo "failed; see the logs in $LOG_DIR"
   exit 1
