@@ -30,10 +30,21 @@ Or from a shell: `claude plugin marketplace add kousuke-takeuchi/claude-dev-kit`
 | `agent-team-policy` | Main session researches and designs, Sonnet implements, Opus reviews and fixes; small changes done directly; design before screens; what to do after each stage |
 | `local-ci` | `check-all.sh`: the CI checks in parallel lanes on your machine, with a PASS/FAIL/SKIP summary |
 | `setup-project-rules` | Merge a project `CLAUDE.md` (and optionally global rules) from templates |
+| `reply-language` | Every message to you (replies, status, questions, reports, buttons) in one language: the plugin option `language`, default Japanese; a hook reminds Claude each session and prompt |
 | `research-before-design` | Study the benchmark products and reference apps before specs and screens; per-screen reference table; record research and decisions in the repo |
 | `design-in-opendesign` | Every screen is designed in OpenDesign first, kept in git under `design/opendesign/`, approved, then implemented from the design |
 | `no-real-data` | Placeholders in samples and plans, nothing from confidential references in commits, grep before push |
 | `backend-api-rules` | Service layer, error shape, permission and tenant-isolation tests per endpoint, OpenAPI diff in CI, concurrency tests, flags enforced in the API |
+
+### Reply language (default Japanese)
+
+dev-workflow has one option, `language`. Change it in Claude Code with `/plugin` (dev-workflow, **Reply language**) or:
+
+```bash
+echo '{"language": "English"}' | claude plugin configure dev-workflow@claude-dev-kit --values-stdin
+```
+
+It applies from the next session.
 
 ### manual-kit
 

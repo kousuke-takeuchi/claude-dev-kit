@@ -1,0 +1,27 @@
+{
+  "description": "Reminds Claude of the reply language set in the plugin option \"language\" (default Japanese)",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/reply-language.sh\" session",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/reply-language.sh\" prompt",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

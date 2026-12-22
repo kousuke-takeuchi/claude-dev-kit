@@ -1,6 +1,6 @@
 {
   "name": "dev-workflow",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Development rules as skills: tests as a bilingual specification, Google docstrings with checkers, English-canonical docs with Japanese copies, safe git releases, plugins for one-off features, agent team policy, and a local CI runner.",
   "author": {
     "name": "Kousuke Takeuchi",
@@ -9,5 +9,20 @@
   "homepage": "https://github.com/kousuke-takeuchi/claude-dev-kit",
   "repository": "https://github.com/kousuke-takeuchi/claude-dev-kit",
   "license": "MIT",
-  "keywords": ["testing", "specification", "docstring", "documentation", "git", "workflow"]
+  "keywords": [
+    "testing",
+    "specification",
+    "docstring",
+    "documentation",
+    "git",
+    "workflow"
+  ],
+  "userConfig": {
+    "language": {
+      "type": "string",
+      "title": "Reply language",
+      "description": "The language Claude uses for every message to you: replies, status lines, questions, reports and button labels. Any language name, for example Japanese, English, 简体中文.",
+      "default": "Japanese"
+    }
+  }
 }
