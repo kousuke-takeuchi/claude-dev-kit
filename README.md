@@ -24,7 +24,7 @@ Or from a shell: `claude plugin marketplace add kousuke-takeuchi/claude-dev-kit`
 |---|---|
 | `test-as-spec` | Every test carries one English and one Japanese sentence; `gen_spec.py` builds bilingual spec documents and CI checks them |
 | `docstring-rules` | Google-style docstrings everywhere and a unit test for every public symbol; `check_docstrings.py`, `check_test_coverage.py`, ruff settings |
-| `bilingual-docs` | English-canonical numbered docs with `.ja.md` copies, Japanese internal docs with a header, where specs and plans live |
+| `doc-structure` | Where docs go (numbered chapters, README as contents, internal index and header, specs and plans), language and diagram options (English + `.ja.md` or one language; Mermaid or draw.io + SVG), screenshots and GIFs; `check_docs.py` checks links, images, Mermaid IDs, indexes, twins, headers and an optional trademark rule |
 | `git-release-safety` | No AI attribution trailers, push the verified sha in shared checkouts, develop → dev → production with a human gate |
 | `plugin-for-one-off-features` | Features for a single customer become opt-in plugins behind a feature flag |
 | `agent-team-policy` | Sonnet implements, Opus reviews and fixes; design before screens; what to do after each stage |

@@ -1,0 +1,37 @@
+# Config for check_docs.py. Copy to docs-check.toml in the project root. Every key is optional.
+
+documents = ["README.md", "docs/*.md", "docs/internal/*.md"]
+required = ["README.md", "docs/internal/README.md"]
+
+[index]
+enabled = true
+public_index = "README.md"
+public_docs = ["docs/*.md"]
+internal_index = "docs/internal/README.md"
+internal_docs = ["docs/internal/*.md"]
+
+# Option A: English canonical with .ja.md twins. Set enabled = false for one language only.
+[bilingual]
+enabled = true
+docs = "docs/[0-9][0-9]-*.md"
+nav_lines = 5
+
+[internal_header]
+enabled = true
+fields = ["作成日", "更新日", "対象読者", "関連文書"]
+lines = 15
+
+# Option B for diagrams: draw.io sources with exported SVGs. Leave false for Mermaid only.
+[drawio]
+enabled = false
+sources = "docs/diagrams"
+images = "docs/images"
+
+# The first mention of the product name in each document carries the sign. Empty name = off.
+[trademark]
+name = ""
+sign = "®"
+
+# Words no document may contain, such as removed screens or old commands.
+[forbidden]
+words = []

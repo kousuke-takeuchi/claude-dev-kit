@@ -22,7 +22,7 @@
 |---|---|
 | `test-as-spec` | すべてのテストに英語 1 文と日本語 1 文を書く。`gen_spec.py` が二言語の仕様書を作り、CI が鮮度を検査する |
 | `docstring-rules` | すべてに Google 形式の docstring、公開しているものすべてに単体テスト。`check_docstrings.py`、`check_test_coverage.py`、ruff の設定 |
-| `bilingual-docs` | 英語が正本の番号付きの文書と `.ja.md`、先頭情報つきの日本語の内部文書、設計書と計画の置き場所 |
+| `doc-structure` | 文書の置き場所（番号付きの章、目次の README、内部資料の索引と先頭情報、設計書と計画）、言語と図の選択（英語と `.ja.md` か 1 言語、Mermaid か draw.io と SVG）、画面の画像と GIF。`check_docs.py` が、リンク、画像、Mermaid の ID、索引、言語の対、先頭情報、商標の表記（任意）を検査する |
 | `git-release-safety` | AI の署名を入れない、共有のチェックアウトでは検証した sha を push、develop → dev → 本番（本番は人が判断） |
 | `plugin-for-one-off-features` | 1 つの顧客だけの機能は、機能フラグ付きのプラグインにする |
 | `agent-team-policy` | Sonnet が実装し、Opus がレビューと修正をする。画面は先にデザイン。段階ごとの後始末 |

@@ -57,6 +57,7 @@ frontend_lane() {
 
 misc_lane() {
   step spec python3 scripts/gen_spec.py --check
+  step docs python3 scripts/check_docs.py
   if [ -x manual/.venv/bin/python ]; then
     step manual-build manual/.venv/bin/python tools/manual/build.py
   else
