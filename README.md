@@ -25,11 +25,14 @@ Or from a shell: `claude plugin marketplace add kousuke-takeuchi/claude-dev-kit`
 | `test-as-spec` | Every test carries one English and one Japanese sentence; `gen_spec.py` builds bilingual spec documents and CI checks them |
 | `docstring-rules` | Google-style docstrings everywhere and a unit test for every public symbol; `check_docstrings.py`, `check_test_coverage.py`, ruff settings |
 | `doc-structure` | Where docs go (numbered chapters, README as contents, internal index and header, specs and plans), language and diagram options (English + `.ja.md` or one language; Mermaid or draw.io + SVG), screenshots and GIFs; `check_docs.py` checks links, images, Mermaid IDs, indexes, twins, headers and an optional trademark rule |
-| `git-release-safety` | No AI attribution trailers, push the verified sha in shared checkouts, develop → dev → production with a human gate |
+| `git-release-safety` | No AI trailers; `feature/` branches in worktrees with `--no-track` and explicit refspecs; one PR per change into main; push the verified sha; clean up merged worktrees without losing untracked secrets; human-gated production |
 | `plugin-for-one-off-features` | Features for a single customer become opt-in plugins behind a feature flag |
-| `agent-team-policy` | Sonnet implements, Opus reviews and fixes; design before screens; what to do after each stage |
+| `agent-team-policy` | Main session researches and designs, Sonnet implements, Opus reviews and fixes; small changes done directly; design before screens; what to do after each stage |
 | `local-ci` | `check-all.sh`: the CI checks in parallel lanes on your machine, with a PASS/FAIL/SKIP summary |
 | `setup-project-rules` | Merge a project `CLAUDE.md` (and optionally global rules) from templates |
+| `research-before-design` | Study the benchmark products and reference apps before specs and screens; per-screen reference table; record research and decisions in the repo |
+| `no-real-data` | Placeholders in samples and plans, nothing from confidential references in commits, grep before push |
+| `backend-api-rules` | Service layer, error shape, permission and tenant-isolation tests per endpoint, OpenAPI diff in CI, concurrency tests, flags enforced in the API |
 
 ### manual-kit
 

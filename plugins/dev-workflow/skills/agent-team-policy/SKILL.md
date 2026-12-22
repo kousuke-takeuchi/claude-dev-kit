@@ -12,6 +12,7 @@ Works well with the `superpowers` plugin (`subagent-driven-development`, `writin
 
 | Role | Model |
 |---|---|
+| Research, investigation, design and spec writing | The main session (the strongest model available) |
 | Implementer subagent | Sonnet |
 | Task review, scoped re-review, final review | Opus |
 | Every fix round (also rounds that would normally resume the implementer) | Opus |
@@ -21,6 +22,18 @@ Works well with the `superpowers` plugin (`subagent-driven-development`, `writin
   review findings. Do not resume the Sonnet implementer.
 - Tell every subagent that commits: no `Co-Authored-By` or other AI trailer.
 - Give each subagent a complete brief: goal, files, what is ruled out, what done looks like.
+- Verify the final result yourself before reporting it; a subagent's report is not proof.
+
+## Pick the process by size
+
+| Size | Process |
+|---|---|
+| Small: the design fits in a few lines and touches an existing flow | The main session implements directly, runs the full checks once, then one Opus review of the branch |
+| Large: a new feature across many files | Plan, Sonnet implementer per task, Opus review per task and a final Opus review |
+
+- Batch related small gaps into one design, one implementation and one review.
+- Subagents run focused tests only; the main session runs the full suite once per branch.
+  Subagent round trips, not test time, are usually what makes work slow.
 
 ## Design before screens
 

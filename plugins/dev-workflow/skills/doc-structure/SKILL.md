@@ -7,7 +7,7 @@ description: Use when creating, editing, moving or reviewing project documentati
 
 ## First, read the project's choices
 
-Each project fixes three choices in its `CLAUDE.md` (or in `docs-check.toml`). Follow them. When a project has
+Each project fixes four choices in its `CLAUDE.md` (or in `docs-check.toml`). Follow them. When a project has
 none yet, ask the human once, write the answer into `CLAUDE.md`, and set up `docs-check.toml`.
 
 | Choice | Option A | Option B |
@@ -15,6 +15,16 @@ none yet, ask the human once, write the answer into `CLAUDE.md`, and set up `doc
 | Language of public docs | English canonical, `NN-name.ja.md` twin next to each chapter | One language only (for example Japanese) |
 | Diagrams | Mermaid in the Markdown | draw.io: source `docs/diagrams/<name>.drawio`, exported `docs/images/<name>.svg`. Mermaid only for diagrams that follow mechanically from code (dependency graphs, flows) |
 | Screenshots retaken | In the same commit as the screen change (screens taken from a local or sample app) | In the next commit, after the change is deployed (screens taken from a shared dev environment); old images stay until then |
+| Language of specs and plans (`docs/superpowers/`) | English only, no `.ja.md` (replies to the human stay in their language) | The project's working language |
+
+## Docs are part of the work
+
+- Build `README.md` and `docs/` together with the implementation. Every plan that adds a component includes the
+  doc tasks (a `docs/internal/` page with diagrams and code samples, index entries, public chapters if users see it).
+  Work without its docs is not complete.
+- Developer docs are thorough but not wordy: diagrams, tables and short code samples carry the content; prose stays short.
+- Research results, option comparisons and decisions go into the repository as they happen
+  (`docs/superpowers/research/`, and a decision log in the spec), not only into the chat. See `research-before-design`.
 
 ## Where things go
 
@@ -25,6 +35,7 @@ none yet, ask the human once, write the answer into `CLAUDE.md`, and set up `doc
 | Developer docs | `docs/internal/<name>.md`, indexed by `docs/internal/README.md` |
 | Design specs | `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` |
 | Implementation plans | `docs/superpowers/plans/YYYY-MM-DD-<topic>.md` |
+| Research reports | `docs/superpowers/research/YYYY-MM-DD-<topic>.md` |
 | Diagram sources (draw.io option) | `docs/diagrams/*.drawio` |
 | Images, SVG, GIF | `docs/images/` |
 | Screen how-to for end users | `manual/` (see the `manual-kit` plugin), never `docs/` |

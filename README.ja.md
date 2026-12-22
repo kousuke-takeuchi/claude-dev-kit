@@ -23,11 +23,14 @@
 | `test-as-spec` | すべてのテストに英語 1 文と日本語 1 文を書く。`gen_spec.py` が二言語の仕様書を作り、CI が鮮度を検査する |
 | `docstring-rules` | すべてに Google 形式の docstring、公開しているものすべてに単体テスト。`check_docstrings.py`、`check_test_coverage.py`、ruff の設定 |
 | `doc-structure` | 文書の置き場所（番号付きの章、目次の README、内部資料の索引と先頭情報、設計書と計画）、言語と図の選択（英語と `.ja.md` か 1 言語、Mermaid か draw.io と SVG）、画面の画像と GIF。`check_docs.py` が、リンク、画像、Mermaid の ID、索引、言語の対、先頭情報、商標の表記（任意）を検査する |
-| `git-release-safety` | AI の署名を入れない、共有のチェックアウトでは検証した sha を push、develop → dev → 本番（本番は人が判断） |
+| `git-release-safety` | AI の署名を入れない。worktree と `feature/` ブランチ（`--no-track`、push の先を明示）。1 変更 1 PR で main 向け。検証した sha を push。merge 後に worktree を片付けるとき、追跡されていない秘密情報を消さない。本番は人が判断 |
 | `plugin-for-one-off-features` | 1 つの顧客だけの機能は、機能フラグ付きのプラグインにする |
-| `agent-team-policy` | Sonnet が実装し、Opus がレビューと修正をする。画面は先にデザイン。段階ごとの後始末 |
+| `agent-team-policy` | 調査と設計は main のセッション、Sonnet が実装、Opus がレビューと修正。小さな変更は直接実装。画面は先にデザイン。段階ごとの後始末 |
 | `local-ci` | `check-all.sh`: CI の検査を手元で並列に流し、PASS / FAIL / SKIP の一覧を出す |
 | `setup-project-rules` | テンプレートからプロジェクトの `CLAUDE.md`（と任意でグローバルの規則）を足す |
+| `research-before-design` | 仕様と画面の前に、同じ分野の製品と手本のアプリを調べる。画面ごとの手本の表。調べたことと決めたことをリポジトリに書く |
+| `no-real-data` | 見本と計画は仮の値にする。社外秘の資料の値をコミットしない。push の前に検索する |
+| `backend-api-rules` | サービス層、エラーの形、API ごとの権限とテナント分離のテスト、CI での OpenAPI の差分、同時実行のテスト、機能フラグを API で強制 |
 
 ### manual-kit
 
