@@ -29,6 +29,7 @@
 | `local-ci` | `check-all.sh`: CI の検査を手元で並列に流し、PASS / FAIL / SKIP の一覧を出す |
 | `setup-project-rules` | テンプレートからプロジェクトの `CLAUDE.md`（と任意でグローバルの規則）を足す |
 | `research-before-design` | 仕様と画面の前に、同じ分野の製品と手本のアプリを調べる。画面ごとの手本の表。調べたことと決めたことをリポジトリに書く |
+| `design-in-opendesign` | 画面はすべて先に OpenDesign でデザインし、`design/opendesign/` で git に入れ、承認を得てから、そのデザインのとおりに実装する |
 | `no-real-data` | 見本と計画は仮の値にする。社外秘の資料の値をコミットしない。push の前に検索する |
 | `backend-api-rules` | サービス層、エラーの形、API ごとの権限とテナント分離のテスト、CI での OpenAPI の差分、同時実行のテスト、機能フラグを API で強制 |
 

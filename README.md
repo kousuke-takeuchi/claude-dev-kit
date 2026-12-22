@@ -31,6 +31,7 @@ Or from a shell: `claude plugin marketplace add kousuke-takeuchi/claude-dev-kit`
 | `local-ci` | `check-all.sh`: the CI checks in parallel lanes on your machine, with a PASS/FAIL/SKIP summary |
 | `setup-project-rules` | Merge a project `CLAUDE.md` (and optionally global rules) from templates |
 | `research-before-design` | Study the benchmark products and reference apps before specs and screens; per-screen reference table; record research and decisions in the repo |
+| `design-in-opendesign` | Every screen is designed in OpenDesign first, kept in git under `design/opendesign/`, approved, then implemented from the design |
 | `no-real-data` | Placeholders in samples and plans, nothing from confidential references in commits, grep before push |
 | `backend-api-rules` | Service layer, error shape, permission and tenant-isolation tests per endpoint, OpenAPI diff in CI, concurrency tests, flags enforced in the API |
 

@@ -37,8 +37,8 @@ Works well with the `superpowers` plugin (`subagent-driven-development`, `writin
 
 ## Design before screens
 
-- Every new screen is designed first in the project's design tool and approved by the human
-  before any frontend task is planned. Implementers work from that design.
+- Every new or changed screen is designed first in OpenDesign and approved by the human before any frontend
+  task is planned (see `design-in-opendesign`). Implementers work from that design.
 - Build all screens of a stage to the design first. Fine visual polish (spacing, sizes, small style
   tweaks) waits until the screens exist; the human tests them and gives detailed instructions then.
   Do not spend extra rounds on pixel polish unless asked.
