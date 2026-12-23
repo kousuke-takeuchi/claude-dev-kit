@@ -22,7 +22,7 @@
 |---|---|
 | `test-as-spec` | すべてのテストに英語 1 文と日本語 1 文を書く。`gen_spec.py` が二言語の仕様書を作り、CI が鮮度を検査する |
 | `docstring-rules` | すべてに Google 形式の docstring、公開しているものすべてに単体テスト。`check_docstrings.py`、`check_test_coverage.py`、ruff の設定 |
-| `doc-structure` | 文書の置き場所（番号付きの章、目次の README、内部資料の索引と先頭情報、設計書と計画）、言語と図の選択（英語と `.ja.md` か 1 言語、Mermaid か draw.io と SVG）、画面の画像と GIF。`check_docs.py` が、リンク、画像、Mermaid の ID、索引、言語の対、先頭情報、商標の表記（任意）を検査する |
+| `doc-structure` | 文書の置き場所（番号付きの章、目次の README、内部資料の索引と先頭情報、設計書と計画）、人気のリポジトリを参考にした README のひな形、文書の言語（1 言語だけで書き、仕様や計画など文書の種類ごとに指定できる）、図の選択（Mermaid か draw.io と SVG）、画面の画像と GIF。`check_docs.py` が、リンク、画像、Mermaid の ID、索引、言語の対、先頭情報、商標の表記（任意）を検査する |
 | `git-release-safety` | AI の署名を入れない。worktree と `feature/` ブランチ（`--no-track`、push の先を明示）。1 変更 1 PR で main 向け。検証した sha を push。merge 後に worktree を片付けるとき、追跡されていない秘密情報を消さない。本番は人が判断 |
 | `plugin-for-one-off-features` | 1 つの顧客だけの機能は、機能フラグ付きのプラグインにする |
 | `agent-team-policy` | 調査と設計は main のセッション、Sonnet が実装、Opus がレビューと修正。小さな変更は直接実装。画面は先にデザイン。段階ごとの後始末 |
@@ -40,6 +40,8 @@
 | キー | 既定 | 意味 |
 |---|---|---|
 | `language` | `Japanese` | やり取りと報告の言語 |
+| `doclanguage` | 空 | すべての文書（README、docs、仕様、計画、マニュアル）の言語。空のときは `language` と同じ。文書はこの言語だけで書き、別の言語の写しは作らない |
+| `doclanguages` | 空 | 別の言語で書く文書の種類。例: `spec=English, plan=English`（種類: `readme`、`docs`、`internal`、`spec`、`plan`、`research`、`manual`） |
 | `disabled` | 空 | 無効にするスキル。カンマ区切り（例: `test-as-spec, backend-api-rules`） |
 | `fullbudget` | `180` | ローカルの検査全体の制限時間（秒） |
 | `quickbudget` | `30` | 対象を絞ったテストの制限時間（秒） |
@@ -56,7 +58,7 @@ echo '{"language": "English", "fullbudget": "300"}' | claude plugin configure de
 プロジェクトごとの設定は、リポジトリの `.claude/claude-dev-kit.json` に書いてコミットします。こちらが優先されます。
 
 ```json
-{ "disabled": ["backend-api-rules"], "fullbudget": 300, "autopush": true }
+{ "disabled": ["backend-api-rules"], "fullbudget": 300, "doclanguages": { "plan": "English" } }
 ```
 
 次のセッションから反映されます。フックは `python3` を使います。`python3` が無い環境では、言語の設定だけが反映されます。

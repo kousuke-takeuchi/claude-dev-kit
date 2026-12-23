@@ -24,7 +24,7 @@ Or from a shell: `claude plugin marketplace add kousuke-takeuchi/claude-dev-kit`
 |---|---|
 | `test-as-spec` | Every test carries one English and one Japanese sentence; `gen_spec.py` builds bilingual spec documents and CI checks them |
 | `docstring-rules` | Google-style docstrings everywhere and a unit test for every public symbol; `check_docstrings.py`, `check_test_coverage.py`, ruff settings |
-| `doc-structure` | Where docs go (numbered chapters, README as contents, internal index and header, specs and plans), language and diagram options (English + `.ja.md` or one language; Mermaid or draw.io + SVG), screenshots and GIFs; `check_docs.py` checks links, images, Mermaid IDs, indexes, twins, headers and an optional trademark rule |
+| `doc-structure` | Where docs go (numbered chapters, README as contents, internal index and header, specs and plans), a README template drawn from popular repositories, one document language with a language per kind of document (spec, plan, manual, ...), diagram options (Mermaid or draw.io + SVG), screenshots and GIFs; `check_docs.py` checks links, images, Mermaid IDs, indexes, twins, headers and an optional trademark rule |
 | `git-release-safety` | No AI trailers; `feature/` branches in worktrees with `--no-track` and explicit refspecs; one PR per change into main; push the verified sha; clean up merged worktrees without losing untracked secrets; human-gated production |
 | `plugin-for-one-off-features` | Features for a single customer become opt-in plugins behind a feature flag |
 | `agent-team-policy` | Main session researches and designs, Sonnet implements, Opus reviews and fixes; small changes done directly; design before screens; what to do after each stage |
@@ -42,6 +42,8 @@ Or from a shell: `claude plugin marketplace add kousuke-takeuchi/claude-dev-kit`
 | Key | Default | Meaning |
 |---|---|---|
 | `language` | `Japanese` | Language of every message to you |
+| `doclanguage` | empty | Language of every document (README, docs, specs, plans, manuals). Empty: the same as `language`. One language only, no copy in another |
+| `doclanguages` | empty | Kinds of document in another language, for example `spec=English, plan=English` (kinds: `readme`, `docs`, `internal`, `spec`, `plan`, `research`, `manual`) |
 | `disabled` | empty | Skills to switch off, comma-separated (for example `test-as-spec, backend-api-rules`) |
 | `fullbudget` | `180` | Seconds the whole local check may take |
 | `quickbudget` | `30` | Seconds one focused test run may take |
@@ -58,7 +60,7 @@ echo '{"language": "English", "fullbudget": "300"}' | claude plugin configure de
 For one project: commit `.claude/claude-dev-kit.json`, which wins over your options:
 
 ```json
-{ "disabled": ["backend-api-rules"], "fullbudget": 300, "autopush": true }
+{ "disabled": ["backend-api-rules"], "fullbudget": 300, "doclanguages": { "plan": "English" } }
 ```
 
 Changes apply from the next session. The hooks need `python3`; without it only the language is applied.

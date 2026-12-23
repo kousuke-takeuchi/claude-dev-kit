@@ -28,14 +28,14 @@ def _good_project(root: Path) -> None:
 def test_a_good_project_passes(tmp_path):
     _good_project(tmp_path)
     _write(tmp_path, "README.md", "[Overview](docs/01-overview.md) [ja](docs/01-overview.ja.md) [Internal](docs/internal/README.md)\n")
-    assert cd.run_checks(tmp_path, cd.Config()) == []
+    assert cd.run_checks(tmp_path, cd.Config(bilingual=True)) == []
 
 
 def test_each_problem_is_reported(tmp_path):
     _good_project(tmp_path)
     _write(tmp_path, "docs/02-api.md", "# API\n\n[gone](missing.md)\n")
     _write(tmp_path, "docs/internal/notes.md", "# Notes\n\n```mermaid\nflowchart LR\n  a --> end\n  graph[x] --> b\n```\n")
-    problems = "\n".join(cd.run_checks(tmp_path, cd.Config()))
+    problems = "\n".join(cd.run_checks(tmp_path, cd.Config(bilingual=True)))
     assert "docs/02-api.md: broken link or image: missing.md" in problems
     assert "docs/02-api.md: no language twin 02-api.ja.md" in problems
     assert "docs/02-api.md: not linked from README.md" in problems
@@ -67,10 +67,16 @@ def test_drawio_needs_an_exported_svg(tmp_path):
     assert problems == ["docs/diagrams/b.drawio: no exported docs/images/b.svg"]
 
 
-def test_japanese_only_projects_switch_bilingual_off(tmp_path):
-    _write(tmp_path, "docs-check.toml", "[bilingual]\nenabled = false\n[internal_header]\nenabled = false\n[index]\nenabled = false\n")
+def test_one_language_is_the_default(tmp_path):
+    _write(tmp_path, "docs-check.toml", "[internal_header]\nenabled = false\n[index]\nenabled = false\n")
     _write(tmp_path, "docs/01-overview.md", "# 概要\n")
     assert cd.main(["--root", str(tmp_path)]) == 0
+
+
+def test_twins_are_checked_when_bilingual_is_switched_on(tmp_path):
+    _write(tmp_path, "docs-check.toml", "[bilingual]\nenabled = true\n[internal_header]\nenabled = false\n[index]\nenabled = false\n")
+    _write(tmp_path, "docs/01-overview.md", "# Overview\n")
+    assert cd.main(["--root", str(tmp_path)]) == 1
 
 
 def test_twin_of():

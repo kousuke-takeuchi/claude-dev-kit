@@ -1,21 +1,44 @@
 ---
 name: doc-structure
-description: Use when creating, editing, moving or reviewing project documentation (README, docs/, docs/internal/, design specs, plans, diagrams, screenshots, GIFs) - sets where each kind of document goes, numbered public chapters, the README and internal index, the internal header, language (English canonical + .ja.md, or one language), diagrams (Mermaid, or draw.io + exported SVG), when screenshots are retaken, and runs check_docs.py.
+description: Use when creating, editing, moving or reviewing project documentation (README, docs/, docs/internal/, design specs, plans, diagrams, screenshots, GIFs) - sets where each kind of document goes, numbered public chapters, the README template and internal index, the internal header, the document language (one language only, settable per kind of document: readme, docs, internal, spec, plan, research, manual), diagrams (Mermaid, or draw.io + exported SVG), when screenshots are retaken, and runs check_docs.py.
 ---
 
 # Document structure
 
 ## First, read the project's choices
 
-Each project fixes four choices in its `CLAUDE.md` (or in `docs-check.toml`). Follow them. When a project has
-none yet, ask the human once, write the answer into `CLAUDE.md`, and set up `docs-check.toml`.
+### Language
+
+Every document is written in one language only: the document language of the kit settings (the session-start
+line `Document language:`; default: the reply language). Do not write a copy in another language.
+
+- The language can differ per kind of document. The kit setting `doclanguages` names the kinds that differ:
+
+  | Kind | Documents |
+  |---|---|
+  | `readme` | `README.md` |
+  | `docs` | Public chapters `docs/NN-name.md` |
+  | `internal` | Developer docs `docs/internal/` |
+  | `spec` | Design specs `docs/superpowers/specs/` |
+  | `plan` | Implementation plans `docs/superpowers/plans/` |
+  | `research` | Research reports `docs/superpowers/research/` |
+  | `manual` | End-user manual `manual/` and its test cases |
+
+  For example `{"doclanguage": "Japanese", "doclanguages": {"plan": "English"}}` in `.claude/claude-dev-kit.json`
+  (see `kit-settings`). A language rule in the project's `CLAUDE.md` wins over the settings.
+- Two languages side by side (`NN-name.md` and `NN-name.ja.md` twins) are only for a project that asks for them
+  in its `CLAUDE.md` and sets `[bilingual] enabled = true` in `docs-check.toml`.
+- Replies to the human stay in the reply language, whatever the document language is.
+
+### Other choices
+
+Each project fixes these in its `CLAUDE.md` (or in `docs-check.toml`). Follow them. When a project has none yet,
+ask the human once, write the answer into `CLAUDE.md`, and set up `docs-check.toml`.
 
 | Choice | Option A | Option B |
 |---|---|---|
-| Language of public docs | English canonical, `NN-name.ja.md` twin next to each chapter | One language only (for example Japanese) |
 | Diagrams | Mermaid in the Markdown | draw.io: source `docs/diagrams/<name>.drawio`, exported `docs/images/<name>.svg`. Mermaid only for diagrams that follow mechanically from code (dependency graphs, flows) |
 | Screenshots retaken | In the same commit as the screen change (screens taken from a local or sample app) | In the next commit, after the change is deployed (screens taken from a shared dev environment); old images stay until then |
-| Language of specs and plans (`docs/superpowers/`) | English only, no `.ja.md` (replies to the human stay in their language) | The project's working language |
 
 ## Docs are part of the work
 
@@ -30,7 +53,7 @@ none yet, ask the human once, write the answer into `CLAUDE.md`, and set up `doc
 
 | Kind | Place |
 |---|---|
-| Table of contents | `README.md` (links every public chapter and `docs/internal/README.md`) |
+| Front page and table of contents | `README.md`, written from `templates/README.md` (links every public chapter and `docs/internal/README.md`) |
 | Public chapters | `docs/NN-name.md`, numbered in reading order: `01-overview`, `02-getting-started`, ..., leave gaps (`10-api`, `80-roadmap`, `90-specification`) |
 | Developer docs | `docs/internal/<name>.md`, indexed by `docs/internal/README.md` |
 | Design specs | `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` |
@@ -47,7 +70,7 @@ none yet, ask the human once, write the answer into `CLAUDE.md`, and set up `doc
   numbered lists and tables to paragraphs.
 - One document, one purpose. Split long documents and link them.
 - Japanese text follows the `ja-help-writing` rules (manual-kit plugin), also in developer docs.
-- Public chapters (option A) start with a navigation line: the twin and the previous and next chapters.
+- Public chapters of a two-language project start with a navigation line: the twin and the previous and next chapters.
 
   ```markdown
   # Getting started
@@ -70,6 +93,22 @@ none yet, ask the human once, write the answer into `CLAUDE.md`, and set up `doc
 - Every new document is added to its index (`README.md` or `docs/internal/README.md`) in the same commit.
 - Specs record what was decided and why; a closing section records decisions made during implementation.
 
+## README
+
+Start a new `README.md` from `templates/README.md` and write it in the document language (kind `readme`).
+The template follows what widely used repositories share (`references/readme-structure.md`).
+
+| Part | Rule |
+|---|---|
+| First screen | Logo or name, one sentence that says what it is and for whom, at most three badges, a row of links |
+| Picture | One screenshot, demo GIF or diagram above the first body heading |
+| Features | Short bullets; each says what the reader gains |
+| Quick start | Requirements, one install command, one run command, and what appears when it worked |
+| Documentation | A table linking every public chapter and `docs/internal/README.md` (this is the table of contents `check_docs.py` checks) |
+| End | Contributing, then License |
+
+Keep it short: reference material goes to `docs/`. Delete template sections that do not apply; do not leave placeholders.
+
 ## Diagrams, screenshots and GIFs
 
 - Mermaid: never use a reserved word (`end`, `graph`, `subgraph`, `style`, `class`, `click`, ...) as a node ID.
@@ -89,12 +128,12 @@ none yet, ask the human once, write the answer into `CLAUDE.md`, and set up `doc
 ## Check it
 
 `scripts/check_docs.py` (this skill) checks: local links and images resolve, Mermaid node IDs, required files,
-every document is in its index, language twins and their navigation link, the internal header, draw.io sources
+every document is in its index, language twins and their navigation link (only when switched on), the internal header, draw.io sources
 have an exported SVG, an optional trademark rule (the first mention of a product name carries ® or ™), and
 optional forbidden words (removed screens, old commands).
 
 1. Copy `scripts/check_docs.py` into the project's `scripts/`.
-2. Copy `docs-check.example.toml` to `docs-check.toml` and set the three choices above.
+2. Copy `docs-check.example.toml` to `docs-check.toml` and set the choices above.
 3. Run `python3 scripts/check_docs.py` and put it in CI (or in `check-all.sh`, see `local-ci`).
 
 Fix the documents, not the checker. Switch a check off only when the project's choice says so.

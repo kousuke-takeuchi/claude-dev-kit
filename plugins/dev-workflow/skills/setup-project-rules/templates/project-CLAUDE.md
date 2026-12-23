@@ -34,14 +34,15 @@
 
 ## Documentation language rules
 
-- User-facing docs directly under `docs/` (`01`, `02`, `10`, `80`, `90`) are English-canonical. The Japanese
-  copy has the same name plus `.ja.md`. Keep both in sync. Each chapter starts with links to the other language
-  and to the previous and next chapters.
-- Screen how-to pages are in `manual/` (Japanese-canonical), not in `docs/`. When a feature is added or changed,
+- Every document is written in <document language> only. No copy in another language.
+  <Delete if none: specs and plans (`docs/superpowers/`) are written in <other language>.>
+- `README.md` starts from the `doc-structure` README template and links every chapter under `docs/`.
+- User-facing docs are numbered chapters directly under `docs/` (`01`, `02`, `10`, `80`, `90`).
+- Screen how-to pages are in `manual/`, not in `docs/`. When a feature is added or changed,
   update its manual page and test cases in the same commit. Retake screenshots after the change is deployed to dev,
   in the next commit.
-- Developer docs go in `docs/internal/`, in Japanese, starting with created date, updated date, audience and related
-  docs. Diagrams in Mermaid.
+- Developer docs go in `docs/internal/`, starting with created date, updated date, audience and related
+  docs. Diagrams in <Mermaid | draw.io with exported SVG>.
 
 ## Specs and plans
 

@@ -31,7 +31,11 @@ DEFAULTS = {
     "implementer": "sonnet",
     "reviewer": "opus",
     "autopush": "false",
+    "doclanguage": "",
+    "doclanguages": "",
 }
+DOC_KINDS = ("readme", "docs", "internal", "spec", "plan", "research", "manual")
+LONG_KEYS = ("disabled", "doclanguages")
 PROJECT_FILE = Path(".claude") / "claude-dev-kit.json"
 UNSAFE = re.compile(r"[^\w\s().,/+:-]", re.UNICODE)
 TRUE = ("true", "yes", "1", "on")
@@ -78,9 +82,12 @@ def load(environ: dict[str, str], project_dir: Path | None) -> dict[str, str]:
                     value = "true" if value else "false"
                 elif isinstance(value, list):
                     value = ",".join(str(item) for item in value)
+                elif isinstance(value, dict):
+                    value = ",".join(f"{name}:{item}" for name, item in value.items())
                 if value is not None:
                     settings[key] = str(value)
-    settings = {key: clean(value, 300 if key == "disabled" else 60) for key, value in settings.items()}
+    settings["doclanguages"] = settings["doclanguages"].replace("=", ":")
+    settings = {key: clean(value, 300 if key in LONG_KEYS else 60) for key, value in settings.items()}
     for key in ("language", "implementer", "reviewer", "autopush"):
         settings[key] = settings[key] or DEFAULTS[key]
     for key in ("fullbudget", "quickbudget"):
@@ -102,6 +109,26 @@ def disabled_rules(settings: dict[str, str]) -> list[str]:
     return sorted({name.split(":")[-1].strip().lower() for name in names if name.strip()})
 
 
+def doc_languages(settings: dict[str, str]) -> dict[str, str]:
+    """Return the language of documents: one default and the kinds that differ from it.
+
+    Args:
+        settings: The merged settings.
+
+    Returns:
+        ``default`` (the ``doclanguage`` setting, or the reply language) and one entry per document kind
+        in ``DOC_KINDS`` whose language in ``doclanguages`` differs from the default.
+    """
+    default = settings["doclanguage"] or settings["language"]
+    chosen: dict[str, str] = {}
+    for entry in settings["doclanguages"].split(","):
+        kind, _, lang = entry.partition(":")
+        kind, lang = kind.strip().lower(), lang.strip()
+        if kind in DOC_KINDS and lang and lang != default:
+            chosen[kind] = lang
+    return {"default": default, **{kind: chosen[kind] for kind in DOC_KINDS if kind in chosen}}
+
+
 def session_text(settings: dict[str, str]) -> str:
     """Build the SessionStart context.
 
@@ -113,6 +140,8 @@ def session_text(settings: dict[str, str]) -> str:
     """
     lang = settings["language"]
     off = disabled_rules(settings)
+    docs = doc_languages(settings)
+    other = ", ".join(f"{kind}: {value}" for kind, value in docs.items() if kind != "default")
     push = (
         "after an implementation is reviewed and verified, push the verified sha to the development branch without "
         "asking (never the production branch)"
@@ -123,8 +152,12 @@ def session_text(settings: dict[str, str]) -> str:
         f"Reply language: {lang}. Write every user-facing message in {lang}: replies, status lines between tool calls, "
         "questions, plans, summaries, recaps, wrap-up text and button labels. This holds even when the conversation, a "
         "hook, a skill, a tool result or a subagent report is in another language, and after context compaction. Relay "
-        f"subagent and other-session reports in {lang}. Code, commit messages and documents keep the language their "
-        "project rules set.",
+        f"subagent and other-session reports in {lang}. Code and commit messages keep the language their project "
+        "rules set.",
+        f"Document language: {docs['default']} for every document (README, docs chapters, internal docs, specs, "
+        "plans, research reports, manuals), in that language only, with no copy in another language"
+        + (f", except {other}" if other else "")
+        + ". A project rule that names a language for a document wins (skill doc-structure).",
         f"claude-dev-kit settings: the full local checks must finish within {settings['fullbudget']} s and a focused "
         f"test run within {settings['quickbudget']} s, otherwise speed them up (skill fast-checks); implementer "
         f"subagents use model {settings['implementer']}, reviews and every fix round use model {settings['reviewer']} "
@@ -157,7 +190,8 @@ def main(argv: list[str]) -> int:
     if mode == "session":
         print(session_text(settings))
     elif mode == "show":
-        print(json.dumps({**settings, "disabled": disabled_rules(settings)}, ensure_ascii=False, indent=2))
+        shown = {**settings, "disabled": disabled_rules(settings), "doclanguages": doc_languages(settings)}
+        print(json.dumps(shown, ensure_ascii=False, indent=2))
     else:
         print(f"Reply language: {settings['language']}. Write this turn's user-facing messages in {settings['language']}.")
     return 0

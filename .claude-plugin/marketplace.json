@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "dev-workflow",
-      "description": "Development rules as skills: tests as a bilingual specification, Google docstrings with checkers, English-canonical docs with Japanese copies, safe git releases, plugins for one-off features, agent team policy, and a local CI runner.",
+      "description": "Development rules as skills: tests as a bilingual specification, Google docstrings with checkers, docs structure with a README template and a document language per kind of document, safe git releases, plugins for one-off features, agent team policy, and a local CI runner.",
       "source": "./plugins/dev-workflow",
       "category": "development"
     },

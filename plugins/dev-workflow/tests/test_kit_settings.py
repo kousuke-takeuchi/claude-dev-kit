@@ -52,3 +52,32 @@ def test_bad_values_fall_back(tmp_path):
 def test_unsafe_characters_removed(tmp_path):
     s = ks.load({"CLAUDE_PLUGIN_OPTION_LANGUAGE": '日本語"\n`$x'}, tmp_path)
     assert s["language"] == "日本語x"
+
+
+def test_documents_use_the_reply_language_only_by_default(tmp_path):
+    s = ks.load({}, tmp_path)
+    assert ks.doc_languages(s) == {"default": "Japanese"}
+    text = ks.session_text(s)
+    assert "Document language: Japanese for every document" in text
+    assert "no copy in another language" in text
+
+
+def test_document_language_can_differ_from_the_reply_language(tmp_path):
+    s = ks.load({"CLAUDE_PLUGIN_OPTION_DOCLANGUAGE": "English"}, tmp_path)
+    assert s["language"] == "Japanese"
+    assert ks.doc_languages(s) == {"default": "English"}
+    assert "Document language: English for every document" in ks.session_text(s)
+
+
+def test_document_language_per_kind_from_option_and_project_file(tmp_path):
+    s = ks.load({"CLAUDE_PLUGIN_OPTION_DOCLANGUAGES": "spec=English, Plan = English, bogus=French, manual"}, tmp_path)
+    assert ks.doc_languages(s) == {"default": "Japanese", "spec": "English", "plan": "English"}
+    assert "except spec: English, plan: English" in ks.session_text(s)
+    (tmp_path / ".claude").mkdir()
+    (tmp_path / ".claude" / "claude-dev-kit.json").write_text(
+        json.dumps({"doclanguage": "English", "doclanguages": {"manual": "Japanese", "readme": "English"}}),
+        encoding="utf-8",
+    )
+    s = ks.load({"CLAUDE_PLUGIN_OPTION_DOCLANGUAGES": "spec=English"}, tmp_path)
+    assert ks.doc_languages(s) == {"default": "English", "manual": "Japanese"}
+    assert "except manual: Japanese" in ks.session_text(s)

@@ -10,9 +10,10 @@ public_docs = ["docs/*.md"]
 internal_index = "docs/internal/README.md"
 internal_docs = ["docs/internal/*.md"]
 
-# Option A: English canonical with .ja.md twins. Set enabled = false for one language only.
+# Documents are written in one language only (kit settings doclanguage / doclanguages).
+# Set enabled = true only for a project that keeps NN-name.md and NN-name.ja.md twins.
 [bilingual]
-enabled = true
+enabled = false
 docs = "docs/[0-9][0-9]-*.md"
 nav_lines = 5
 

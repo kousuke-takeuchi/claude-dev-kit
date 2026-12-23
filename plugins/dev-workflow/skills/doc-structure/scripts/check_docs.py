@@ -28,7 +28,7 @@ Config (TOML, default ``docs-check.toml`` in the root; every key is optional)::
     internal_index = "docs/internal/README.md"
     internal_docs = ["docs/internal/*.md"]
 
-    [bilingual]          # English canonical + .ja.md; set enabled = false for one language only
+    [bilingual]          # off by default (one language); enabled = true checks NN-name.md + NN-name.ja.md twins
     enabled = true
     docs = "docs/[0-9][0-9]-*.md"
     nav_lines = 5        # the twin link must be in the first lines
@@ -86,7 +86,7 @@ class Config:
     internal_index: str = "docs/internal/README.md"
     internal_docs: list[str] = field(default_factory=lambda: ["docs/internal/*.md"])
     index_enabled: bool = True
-    bilingual: bool = True
+    bilingual: bool = False
     bilingual_docs: str = "docs/[0-9][0-9]-*.md"
     nav_lines: int = 5
     header: bool = True
@@ -122,7 +122,7 @@ def load_config(path: Path | None) -> Config:
     config.internal_index = index.get("internal_index", config.internal_index)
     config.internal_docs = list(index.get("internal_docs", config.internal_docs))
     bilingual = data.get("bilingual", {})
-    config.bilingual = bilingual.get("enabled", True)
+    config.bilingual = bilingual.get("enabled", False)
     config.bilingual_docs = bilingual.get("docs", config.bilingual_docs)
     config.nav_lines = bilingual.get("nav_lines", config.nav_lines)
     header = data.get("internal_header", {})
