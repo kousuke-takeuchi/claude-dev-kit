@@ -1,6 +1,6 @@
 {
   "name": "dev-workflow",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Development rules as skills: tests as a bilingual specification, Google docstrings with checkers, docs structure with a README template and a document language per kind of document, safe git releases, plugins for one-off features, agent team policy, and a local CI runner.",
   "author": {
     "name": "Kousuke Takeuchi",

@@ -33,7 +33,7 @@ Or from a shell: `claude plugin marketplace add kousuke-takeuchi/claude-dev-kit`
 | `kit-settings` | Settings for the whole kit: reply language (default Japanese), switched-off rules, check time budgets, implementer and reviewer models, push without asking; per user (plugin options) or per project (`.claude/claude-dev-kit.json`) |
 | `fast-checks` | Keep tests and builds within the time budget; measure, run in parallel and fix slow parts when they grow; never cut tests |
 | `research-before-design` | Study the benchmark products and reference apps before specs and screens; per-screen reference table; record research and decisions in the repo |
-| `design-in-opendesign` | Every screen is designed in OpenDesign first, kept in git under `design/opendesign/`, approved, then implemented from the design |
+| `design-in-opendesign` | Every screen is designed in OpenDesign first from an aesthetic direction and named references, refined one dimension per round, kept in git under `design/opendesign/` with its design system file (`DESIGN.md`), approved, then implemented from the design |
 | `no-real-data` | Placeholders in samples and plans, nothing from confidential references in commits, grep before push |
 | `backend-api-rules` | Service layer, error shape, permission and tenant-isolation tests per endpoint, OpenAPI diff in CI, concurrency tests, flags enforced in the API |
 

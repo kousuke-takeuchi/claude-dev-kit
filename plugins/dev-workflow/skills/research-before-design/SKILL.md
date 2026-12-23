@@ -27,8 +27,10 @@ Start from what established products of the same field do.
 
 3. Take layout, density, component shapes and labels from the references. Copy the look and the wording,
    not the reference's domain concepts: keep only concepts the product has.
-4. Keep the product's own logo and name. Never reuse other companies' logos or image assets.
-5. Record the sources and the origin of the wording in the project's design-reference document, in the same commit
+4. Name the approved references in the design prompt, with what is taken from each (see `design-in-opendesign`,
+   "Direct the look"). A product name in a prompt does not replace the table: the table comes first.
+5. Keep the product's own logo and name. Never reuse other companies' logos or image assets.
+6. Record the sources and the origin of the wording in the project's design-reference document, in the same commit
    as the design.
 
 ## Words
