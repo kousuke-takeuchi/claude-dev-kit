@@ -45,7 +45,7 @@
 | `quickbudget` | `30` | 対象を絞ったテストの制限時間（秒） |
 | `implementer` | `sonnet` | 実装のサブエージェントのモデル |
 | `reviewer` | `opus` | レビューと修正のモデル |
-| `autopush` | `true` | レビューと検証のあと、確認なしで開発ブランチに push する（本番には push しない） |
+| `autopush` | `false` | `true` にすると、レビューと検証のあと、確認なしで開発ブランチに push する（本番には push しない）。`false` では、push のたびに確認する |
 
 すべてのプロジェクトに共通の設定は、Claude Code の `/plugin` で dev-workflow を選んで変更します。シェルからは次のコマンドで変更します。
 
@@ -56,7 +56,7 @@ echo '{"language": "English", "fullbudget": "300"}' | claude plugin configure de
 プロジェクトごとの設定は、リポジトリの `.claude/claude-dev-kit.json` に書いてコミットします。こちらが優先されます。
 
 ```json
-{ "disabled": ["backend-api-rules"], "fullbudget": 300, "autopush": false }
+{ "disabled": ["backend-api-rules"], "fullbudget": 300, "autopush": true }
 ```
 
 次のセッションから反映されます。フックは `python3` を使います。`python3` が無い環境では、言語の設定だけが反映されます。

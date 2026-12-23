@@ -19,7 +19,7 @@ defaults written in other skills.
 | `quickbudget` | `30` | Seconds one focused test run may take |
 | `implementer` | `sonnet` | Model of implementer subagents (see `agent-team-policy`) |
 | `reviewer` | `opus` | Model of reviews, re-reviews and every fix round |
-| `autopush` | `true` | After a reviewed and verified implementation, push the verified sha to the development branch without asking. Production is never pushed. `false`: ask before every push |
+| `autopush` | `false` | Ask before every push. `true`: after a reviewed and verified implementation, push the verified sha to the development branch without asking. Production is never pushed |
 
 A switched-off skill is not applied, even when its description matches the task. Its scripts may still be used
 when the user asks for them.
@@ -42,7 +42,7 @@ Later layers win:
    {
      "disabled": ["backend-api-rules"],
      "fullbudget": 300,
-     "autopush": false
+     "autopush": true
    }
    ```
 

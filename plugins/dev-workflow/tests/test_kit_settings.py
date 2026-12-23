@@ -14,6 +14,11 @@ def test_defaults(tmp_path):
     assert s["language"] == "Japanese"
     assert ks.disabled_rules(s) == []
     assert "180 s" in ks.session_text(s)
+    assert "ask before every push" in ks.session_text(s)
+
+
+def test_autopush_on_pushes_without_asking(tmp_path):
+    s = ks.load({"CLAUDE_PLUGIN_OPTION_AUTOPUSH": "true"}, tmp_path)
     assert "without asking" in ks.session_text(s)
 
 

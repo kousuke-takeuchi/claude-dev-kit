@@ -30,7 +30,7 @@ DEFAULTS = {
     "quickbudget": "30",
     "implementer": "sonnet",
     "reviewer": "opus",
-    "autopush": "true",
+    "autopush": "false",
 }
 PROJECT_FILE = Path(".claude") / "claude-dev-kit.json"
 UNSAFE = re.compile(r"[^\w\s().,/+:-]", re.UNICODE)

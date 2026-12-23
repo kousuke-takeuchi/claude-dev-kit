@@ -1,6 +1,6 @@
 {
   "name": "dev-workflow",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Development rules as skills: tests as a bilingual specification, Google docstrings with checkers, English-canonical docs with Japanese copies, safe git releases, plugins for one-off features, agent team policy, and a local CI runner.",
   "author": {
     "name": "Kousuke Takeuchi",
@@ -68,8 +68,8 @@
     "autopush": {
       "type": "boolean",
       "title": "Push after review without asking",
-      "description": "On: after an implementation is reviewed and verified, Claude pushes the verified commit to the development branch without asking. Production is never pushed. Off: Claude asks before every push.",
-      "default": true
+      "description": "Off (default): Claude asks before every push. On: after an implementation is reviewed and verified, Claude pushes the verified commit to the development branch without asking. Production is never pushed.",
+      "default": false
     }
   }
 }

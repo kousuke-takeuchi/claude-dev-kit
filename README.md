@@ -47,7 +47,7 @@ Or from a shell: `claude plugin marketplace add kousuke-takeuchi/claude-dev-kit`
 | `quickbudget` | `30` | Seconds one focused test run may take |
 | `implementer` | `sonnet` | Model of implementer subagents |
 | `reviewer` | `opus` | Model of reviews and fix rounds |
-| `autopush` | `true` | Push the verified commit to the development branch after review without asking (never production) |
+| `autopush` | `false` | `true`: push the verified commit to the development branch after review without asking (never production). `false`: ask before every push |
 
 For you, in every project: `/plugin` in Claude Code (dev-workflow options), or
 
@@ -58,7 +58,7 @@ echo '{"language": "English", "fullbudget": "300"}' | claude plugin configure de
 For one project: commit `.claude/claude-dev-kit.json`, which wins over your options:
 
 ```json
-{ "disabled": ["backend-api-rules"], "fullbudget": 300, "autopush": false }
+{ "disabled": ["backend-api-rules"], "fullbudget": 300, "autopush": true }
 ```
 
 Changes apply from the next session. The hooks need `python3`; without it only the language is applied.

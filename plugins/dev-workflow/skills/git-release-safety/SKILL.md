@@ -86,8 +86,8 @@ flowchart LR
   E -->|CI deploys| F[production]
 ```
 
-- After an implementation is finished, reviewed and verified, push the verified sha to `develop` without asking
-  when the kit setting `autopush` is on (the default; see `kit-settings`). When it is off, ask before every push. Ask before any other outward action: opening or closing PRs,
+- Ask before every push. This is the default of the kit setting `autopush` (off; see `kit-settings`). Only when it is on:
+  after an implementation is finished, reviewed and verified, push the verified sha to `develop` without asking. Ask before any other outward action: opening or closing PRs,
   creating repositories, posting.
 - After each finished stage, make sure dev is deployed and tell the human what to check there.
   If CI deploys `develop` automatically, watch that run instead of deploying by hand.
